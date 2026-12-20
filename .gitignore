@@ -1,0 +1,30 @@
+# 依赖目录
+node_modules/
+
+# 构建产物
+dist/
+springboot/target/
+build/
+out/
+
+# 运行时上传/生成的文件（file.storage-path 指向 ../files）
+files/
+
+# IDE 配置
+.idea/
+.vscode/
+*.iml
+
+# 日志
+logs/
+*.log
+
+# 本地环境覆盖配置（.env.development / .env.production 仍需纳入管理）
+.env.local
+.env.*.local
+*.local
+
+# 系统文件
+.DS_Store
+Thumbs.db
+desktop.ini
