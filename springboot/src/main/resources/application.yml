@@ -4,9 +4,9 @@ server:
 spring:
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
-    username: root
-    password: 123456
-    url: jdbc:mysql://localhost:3306/ai_work_order?useUnicode=true&characterEncoding=utf-8&allowMultiQueries=true&useSSL=false&serverTimezone=GMT%2b8&allowPublicKeyRetrieval=true
+    username: jiayu
+    password: cjymn0518
+    url: jdbc:mysql://127.0.0.1:3306/ai_work_order?useUnicode=true&characterEncoding=utf-8&allowMultiQueries=true&useSSL=false&serverTimezone=GMT%2b8&allowPublicKeyRetrieval=true
 
 mybatis:
   configuration:
@@ -20,8 +20,8 @@ file:
   storage-path: ../files
 
 pgvector:
-  url: jdbc:postgresql://localhost:5432/ai_work_order_vector
-  username: postgres
-  password: 123456
+  url: jdbc:postgresql://127.0.0.1:5432/ai_work_order_vector
+  username: jiayu
+  password: cjymn0518
   tableName: customer_service_segment_vector
   dimension: 1024
