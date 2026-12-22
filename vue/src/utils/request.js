@@ -1,10 +1,11 @@
 import axios from "axios";
 import {ElMessage} from "element-plus";
 import router from "@/router/index.js";
+import baseUrl from "@/utils/baseUrl.js";
 
 const request = axios.create({
-    // 后端基础地址来自环境变量 VITE_BASE_URL
-    baseURL: import.meta.env.VITE_BASE_URL,
+    // 后端基础地址：优先 VITE_BASE_URL；为空时默认使用当前访问主机的 9090 端口，便于局域网访问
+    baseURL: baseUrl,
     // 后台接口超时时间
     timeout: 30000
 })

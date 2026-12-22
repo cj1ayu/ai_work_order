@@ -89,8 +89,6 @@ import request from "@/utils/request.js";
 import {ElMessage, ElMessageBox} from "element-plus";
 import {Delete, Edit, UserFilled} from "@element-plus/icons-vue";
 
-// 后端基础地址，用来拼接文件上传接口
-const baseUrl = import.meta.env.VITE_BASE_URL
 // el-upload 不经过 Axios 请求封装，需要单独携带登录令牌
 const uploadHeaders = { token: JSON.parse(localStorage.getItem('sys-user') || '{}').token || '' }
 

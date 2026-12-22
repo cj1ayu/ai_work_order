@@ -16,6 +16,7 @@ public class WebConfig implements WebMvcConfigurer {
         // 默认拦截所有路径，让业务 Controller 统一经过 JWT 和角色校验。
         registry.addInterceptor(jwtInterceptor).addPathPatterns("/**")
                 .excludePathPatterns("/")
+                .excludePathPatterns("/error")
                 .excludePathPatterns(
                         // 登录和注册在获得 Token 之前必须允许匿名访问。
                         "/user/login",

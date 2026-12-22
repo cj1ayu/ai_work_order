@@ -47,9 +47,9 @@ import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { renderMarkdown } from '@/utils/markdown.js'
 
+import baseUrl from '@/utils/baseUrl.js'
 const messageBox = ref()
 const router = useRouter()
-const baseUrl = import.meta.env.VITE_BASE_URL
 const data = reactive({ sessionId: null, question: '', loading: false, messages: [] })
 
 // 当前请求的中止控制器，停止按钮和页面卸载时用它断开连接

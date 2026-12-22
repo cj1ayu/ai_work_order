@@ -8,6 +8,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.io.IOException;
 import java.net.URLEncoder;
@@ -98,12 +99,24 @@ public class FileController {
             throw new CustomException(ResultCodeEnum.SYSTEM_ERROR.code, "文件保存失败");
         }
         Map<String, Object> result = new LinkedHashMap<>();
-        result.put("url", fileBaseUrl + "/files/download/" + storedName);
+        result.put("url", resolveBaseUrl() + "/files/download/" + storedName);
         result.put("storedName", storedName);
         result.put("originalName", originalName);
         result.put("fileType", extension);
         result.put("fileSize", file.getSize());
         return result;
+    }
+
+    private String resolveBaseUrl() {
+        if (fileBaseUrl != null && !fileBaseUrl.isBlank()) {
+            return fileBaseUrl;
+        }
+        try {
+            // 未配置 fileBaseUrl 时按当前请求地址生成下载链接，便于局域网/不同主机访问
+            return ServletUriComponentsBuilder.fromCurrentContextPath().build().toUriString();
+        } catch (Exception ignored) {
+            return "";
+        }
     }
 
     private Path storageDirectory() {

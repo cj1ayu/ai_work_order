@@ -39,8 +39,6 @@ import { reactive } from "vue";
 import request from "@/utils/request.js";
 import {ElMessage} from "element-plus";
 
-// 后端基础地址
-const baseUrl = import.meta.env.VITE_BASE_URL
 // 前台头像上传同样由 el-upload 直接发送，因此单独携带登录 Token。
 const uploadHeaders = { token: JSON.parse(localStorage.getItem('sys-user') || '{}').token || '' }
 

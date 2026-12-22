@@ -14,7 +14,8 @@ mybatis:
     map-underscore-to-camel-case: true
   mapper-locations: classpath:mapper/*.xml
 
-fileBaseUrl: http://localhost:${server.port}
+# 留空时，文件下载链接会根据当前请求地址自动生成（局域网访问时更方便）
+fileBaseUrl:
 
 file:
   storage-path: ../files

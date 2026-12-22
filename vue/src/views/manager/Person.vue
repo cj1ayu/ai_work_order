@@ -41,8 +41,6 @@ import { reactive } from "vue";
 import request from "@/utils/request.js";
 import {ElMessage} from "element-plus";
 
-// 后端基础地址，用来拼接头像上传接口
-const baseUrl = import.meta.env.VITE_BASE_URL
 // 文件上传不经过 request.js，el-upload 使用该请求头携带当前登录 Token。
 const uploadHeaders = { token: JSON.parse(localStorage.getItem('sys-user') || '{}').token || '' }
 

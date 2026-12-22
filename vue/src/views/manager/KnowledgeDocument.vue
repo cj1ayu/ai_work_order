@@ -124,8 +124,6 @@ import request from "@/utils/request.js";
 import { ElMessage, ElMessageBox } from "element-plus";
 import { Delete, Download, Edit, MagicStick, Scissor, View } from "@element-plus/icons-vue";
 
-// 后端接口基础地址，上传组件会拼接成 /files/uploadDocument。
-const baseUrl = import.meta.env.VITE_BASE_URL
 // 表单引用，用来触发 Element Plus 表单校验。
 const formRef = ref()
 // el-upload 不经过 Axios 请求封装，单独携带当前登录令牌
